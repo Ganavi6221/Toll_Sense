@@ -1,7 +1,7 @@
 """
-Day 1 manual test harness.
 
-Run: python3 run_pipeline.py
+
+
 
 Runs the pipeline against a handful of test inputs and prints the result.
 Works in MOCK mode with no API key (deterministic canned LLM responses),

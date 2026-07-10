@@ -1,23 +1,44 @@
 ﻿"""
-Day 1 placeholder toll data.
-
-This is intentionally tiny and hardcoded — Day 3's job is to replace this
-with a proper JSON/CSV-backed lookup with many more routes/toll points.
-Keep the function signature the same so Day 3 is a drop-in swap.
+Day 3: real mock data layer.
 """
 
-TOLL_COSTS = {
-    "Electronic City Toll Plaza": 65,
-    "Electronic City Toll": 65,
-    "NICE Road Toll": 95,
-    "Bangalore Toll Plaza": 65,
-    "Highway Toll Plaza": 50,
-    "Hosur Road Toll": 45,
-    "Mysore Road Toll": 70,
+import json
+import os
+
+_DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "toll_data.json")
+
+with open(_DATA_PATH, "r", encoding="utf-8") as f:
+    _DATASET = json.load(f)
+
+_ROUTES = _DATASET["routes"]
+
+_FLAT_CHECKPOINT_COSTS = {
+    cp["name"]: cp["cost"] for route in _ROUTES for cp in route["checkpoints"]
 }
 
-DEFAULT_TOLL_COST = 50  # fallback for unrecognized checkpoints
+DEFAULT_TOLL_COST = 50
 
 
-def lookup_toll_cost(checkpoint_name: str) -> int:
-    return TOLL_COSTS.get(checkpoint_name.strip(), DEFAULT_TOLL_COST)
+def _normalize(text):
+    return text.strip().lower()
+
+
+def _matches(place, route_place, aliases):
+    place = _normalize(place)
+    candidates = [_normalize(route_place)] + [_normalize(a) for a in aliases]
+    return any(place == c or place in c or c in place for c in candidates)
+
+
+def find_route(origin, destination):
+    if not origin or not destination:
+        return None
+    for route in _ROUTES:
+        if _matches(origin, route["origin"], route["origin_aliases"]) and _matches(
+            destination, route["destination"], route["destination_aliases"]
+        ):
+            return route
+    return None
+
+
+def lookup_toll_cost(checkpoint_name):
+    return _FLAT_CHECKPOINT_COSTS.get(checkpoint_name.strip(), DEFAULT_TOLL_COST)

@@ -1,0 +1,113 @@
+
+{
+  "routes": [
+    {
+      "origin": "Bangalore",
+      "origin_aliases": ["bengaluru", "blr"],
+      "destination": "Mysore",
+      "destination_aliases": ["mysuru"],
+      "checkpoints": [
+        {"name": "Bidadi Toll Plaza", "cost": 65},
+        {"name": "Maddur Toll Plaza", "cost": 70},
+        {"name": "Mandya Toll Plaza", "cost": 60}
+      ]
+    },
+    {
+      "origin": "Bangalore",
+      "origin_aliases": ["bengaluru", "blr"],
+      "destination": "Chennai",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Attibele Toll Plaza", "cost": 75},
+        {"name": "Krishnagiri Toll Plaza", "cost": 80},
+        {"name": "Vellore Toll Plaza", "cost": 70},
+        {"name": "Sriperumbudur Toll Plaza", "cost": 65}
+      ]
+    },
+    {
+      "origin": "Bangalore",
+      "origin_aliases": ["bengaluru", "blr"],
+      "destination": "Hyderabad",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Chelekere Toll Plaza", "cost": 85},
+        {"name": "Kurnool Toll Plaza", "cost": 90},
+        {"name": "Mahbubnagar Toll Plaza", "cost": 75}
+      ]
+    },
+    {
+      "origin": "Electronic City",
+      "origin_aliases": ["e-city", "ecity"],
+      "destination": "Hosur",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Electronic City Toll Plaza", "cost": 45},
+        {"name": "Bagalur Toll Plaza", "cost": 40}
+      ]
+    },
+    {
+      "origin": "Bangalore",
+      "origin_aliases": ["bengaluru", "blr"],
+      "destination": "Coimbatore",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Salem Toll Plaza", "cost": 80},
+        {"name": "Erode Toll Plaza", "cost": 70},
+        {"name": "Coimbatore Bypass Toll", "cost": 60}
+      ]
+    },
+    {
+      "origin": "Mumbai",
+      "origin_aliases": ["bombay"],
+      "destination": "Pune",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Khalapur Toll Plaza", "cost": 105},
+        {"name": "Talegaon Toll Plaza", "cost": 95}
+      ]
+    },
+    {
+      "origin": "Delhi",
+      "origin_aliases": ["new delhi"],
+      "destination": "Jaipur",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Manesar Toll Plaza", "cost": 65},
+        {"name": "Kotputli Toll Plaza", "cost": 70},
+        {"name": "Shahjahanpur Toll Plaza", "cost": 55}
+      ]
+    },
+    {
+      "origin": "Delhi",
+      "origin_aliases": ["new delhi"],
+      "destination": "Agra",
+      "destination_aliases": [],
+      "checkpoints": [
+        {"name": "Yamuna Expressway Toll", "cost": 90}
+      ]
+    },
+    {
+      "origin": "Chennai",
+      "origin_aliases": [],
+      "destination": "Bangalore",
+      "destination_aliases": ["bengaluru", "blr"],
+      "checkpoints": [
+        {"name": "Sriperumbudur Toll Plaza", "cost": 65},
+        {"name": "Vellore Toll Plaza", "cost": 70},
+        {"name": "Krishnagiri Toll Plaza", "cost": 80},
+        {"name": "Attibele Toll Plaza", "cost": 75}
+      ]
+    },
+    {
+      "origin": "Hyderabad",
+      "origin_aliases": [],
+      "destination": "Bangalore",
+      "destination_aliases": ["bengaluru", "blr"],
+      "checkpoints": [
+        {"name": "Mahbubnagar Toll Plaza", "cost": 75},
+        {"name": "Kurnool Toll Plaza", "cost": 90},
+        {"name": "Chelekere Toll Plaza", "cost": 85}
+      ]
+    }
+  ]
+}

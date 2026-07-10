@@ -13,7 +13,7 @@ import json
 import re
 
 from .llm_client import LLMClient
-from .mock_data import lookup_toll_cost
+from .mock_data import lookup_toll_cost, find_route
 
 MAX_SANE_TOLL_COST = 2000   # a single trip shouldn't realistically exceed this
 MIN_SANE_TOLL_COST = 0
@@ -84,14 +84,28 @@ def extract_guardrail_node(context: dict) -> dict:
 # Node 3: Toll lookup / calculation
 # ---------------------------------------------------------------------------
 def toll_lookup_node(context: dict) -> dict:
-    checkpoints = context["checkpoints"]
-    costs = {cp: lookup_toll_cost(cp) for cp in checkpoints}
-    total = sum(costs.values())
+    # Prefer a real, full route match from our mock dataset — this is what
+    # makes different origin/destination pairs produce genuinely different,
+    # realistic-looking checkpoint lists and costs (Day 3 goal).
+    route = find_route(context.get("origin", ""), context.get("destination", ""))
 
+    if route:
+        checkpoints = [cp["name"] for cp in route["checkpoints"]]
+        costs = {cp["name"]: cp["cost"] for cp in route["checkpoints"]}
+        context["checkpoints"] = checkpoints
+        context["matched_known_route"] = True
+    else:
+        checkpoints = context["checkpoints"]
+        costs = {cp: lookup_toll_cost(cp) for cp in checkpoints}
+        context["matched_known_route"] = False
+
+    total = sum(costs.values())
     context["checkpoint_costs"] = costs
     context["total_toll_cost"] = total
-    _trace(context, "toll_lookup", f"costs={costs} total={total}")
+    _trace(context, "toll_lookup",
+           f"matched_known_route={context['matched_known_route']} costs={costs} total={total}")
     return context
+
 
 
 # ---------------------------------------------------------------------------

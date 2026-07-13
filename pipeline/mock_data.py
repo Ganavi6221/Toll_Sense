@@ -1,5 +1,17 @@
-﻿"""
-Day 3: real mock data layer.
+
+"""
+
+
+Loads a JSON dataset of sample routes (origin, destination, toll
+checkpoints + costs) and provides two lookup functions:
+
+- find_route(origin, destination): matches the LLM-extracted origin/
+  destination against known routes in the dataset (handles common
+  aliases like "Bengaluru" == "Bangalore"). Returns the full route
+  record (with real checkpoint names + costs) if matched, else None.
+
+- lookup_toll_cost(checkpoint_name): fallback per-checkpoint cost
+  lookup, used only when no full route match is found.
 """
 
 import json

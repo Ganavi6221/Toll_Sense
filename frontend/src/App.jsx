@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8000/predict-toll-cost";
+const API_URL = "https://toll-sense.onrender.com/predict-toll-cost";
 
 function App() {
   const [route, setRoute] = useState("");

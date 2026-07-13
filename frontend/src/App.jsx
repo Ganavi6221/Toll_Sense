@@ -52,7 +52,7 @@ function App() {
 
   return (
     <div className="page">
-      <h1>Toll Cost Predictor</h1>
+      <h1>Toll Cost Prediction API</h1>
 
       <form onSubmit={handleSubmit} className="form">
         <label>

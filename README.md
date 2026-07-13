@@ -67,14 +67,14 @@ toll-pipeline/
     pipeline.py             # Orchestrator — chains the steps together
 ```
 
-## What's real vs. what's mocked
+
 
 | Component | Status |
 |---|---|
-| LLM pipeline (extraction, guardrails, summary) | Real — calls Claude API |
-| FastAPI backend | Real |
-| Toll cost data (routes, checkpoints, prices) | Mocked — small sample dataset, not live NHAI/FASTag data |
-| Balance | Mocked — user-supplied number, not a real NPCI/UPI wallet |
+| LLM pipeline (extraction, guardrails, summary) | calls Claude API |
+| FastAPI backend | Default API keys
+| Toll cost data (routes, checkpoints, prices) | small sample dataset, not live NHAI/FASTag data |
+| Balance | user-supplied number, not a real NPCI/UPI wallet  |
 
 ## Setup
 

@@ -4,6 +4,12 @@ A small AI-powered pipeline that takes a route description and a wallet
 balance, predicts the toll cost for that trip, checks it against the
 balance, and returns a plain-English summary.
 
+## Live Demo
+
+- **Frontend:** https://toll-sense.vercel.app
+- **Backend API docs:** https://toll-sense.onrender.com/docs
+
+
 ## What it does
 
 Given input like:

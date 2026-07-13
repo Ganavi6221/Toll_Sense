@@ -52,6 +52,7 @@ class TollPredictionResponse(BaseModel):
     balance_after_trip: float | None
     shortfall: float | None
     summary_message: str
+    matched_known_route: bool
     guardrail_fallback_used: bool
     guardrail_problems: list[str]
 

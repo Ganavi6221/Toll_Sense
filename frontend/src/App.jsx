@@ -88,6 +88,11 @@ function App() {
         <div className="result">
           <h2>{result.origin} → {result.destination}</h2>
           <p className="summary">{result.summary_message}</p>
+          {!result.matched_known_route && (
+            <p className="warning">
+              ⚠️ We don't have exact toll data for this route — this is an estimate based on generic defaults.
+            </p>
+          )}
           <table>
             <tbody>
               <tr><td>Total toll cost</td><td>₹{result.total_toll_cost}</td></tr>

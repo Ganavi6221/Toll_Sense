@@ -48,6 +48,7 @@ def run_pipeline(raw_route: str, balance: float) -> dict:
         "balance_after_trip": context.get("balance_after_trip"),
         "shortfall": context.get("shortfall"),
         "summary_message": context["summary_message"],
+        "matched_known_route": context.get("matched_known_route", False),
         "guardrail_fallback_used": context.get("guardrail_fallback_used", False),
         "guardrail_problems": context.get("guardrail_problems", []),
         "trace": context["trace"],

@@ -1,5 +1,5 @@
 """
-Day 2: FastAPI wrapper around the Day 1 pipeline.
+FastAPI wrapper around the  pipeline.
 
 Run:
     uvicorn main:app --reload --port 8000

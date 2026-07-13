@@ -1,6 +1,6 @@
 """
 Pipeline orchestrator: chains nodes together in order and produces a
-clean final result dict. This is the function Day 2's FastAPI endpoint
+clean final result dict. This is the function FastAPI endpoint
 will call directly.
 """
 
@@ -36,7 +36,7 @@ def run_pipeline(raw_route: str, balance: float) -> dict:
     for step in PIPELINE_STEPS:
         context = step(context)
 
-    # Shape the final output — this is the contract Day 2's endpoint will expose.
+    # Shape the final output — this is the contract endpoint will expose.
     return {
         "origin": context["origin"],
         "destination": context["destination"],

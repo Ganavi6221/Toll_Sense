@@ -6,7 +6,7 @@ It reads what it needs from `context`, does its job, writes results back
 into `context`, appends a trace entry, and returns the context.
 
 This keeps things simple and dependency-free (no external workflow engine),
-easy to unit test, and easy to wrap in FastAPI on Day 2.
+easy to unit test, and easy to wrap in FastAPI.
 """
 
 import json
@@ -86,7 +86,7 @@ def extract_guardrail_node(context: dict) -> dict:
 def toll_lookup_node(context: dict) -> dict:
     # Prefer a real, full route match from our mock dataset — this is what
     # makes different origin/destination pairs produce genuinely different,
-    # realistic-looking checkpoint lists and costs (Day 3 goal).
+    # realistic-looking checkpoint lists and costs.
     route = find_route(context.get("origin", ""), context.get("destination", ""))
 
     if route:
